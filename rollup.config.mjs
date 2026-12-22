@@ -7,7 +7,10 @@ import resolve from 'rollup-plugin-node-resolve'
 import url from '@rollup/plugin-url'
 import svgr from '@svgr/rollup'
 
-import pkg from './package.json' assert { type: "json" };
+import { createRequire } from 'module'
+
+const require = createRequire(import.meta.url)
+const pkg = require('./package.json')
 
 export default {
   input: 'src/index.ts',
@@ -32,10 +35,13 @@ export default {
     }),
     url(),
     svgr(),
-    resolve(),
     typescript({
-      rollupCommonJSResolveHack: true,
-      clean: true
+      clean: true,
+      // The plugin's default glob does not match .ts/.tsx files with current @rollup/pluginutils.
+      include: ['src/**/*.ts', 'src/**/*.tsx']
+    }),
+    resolve({
+      extensions: ['.mjs', '.js', '.json', '.node', '.ts', '.tsx']
     }),
     commonjs()
   ]
