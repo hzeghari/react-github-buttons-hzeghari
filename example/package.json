@@ -10,6 +10,9 @@
     "react-dom": "^16.14.0",
     "react-github-buttons": "file:.."
   },
+  "resolutions": {
+    "object-assign": "https://registry.yarnpkg.com/@socketregistry/object-assign/-/object-assign-1.0.5.tgz"
+  },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",
     "vite": "^6.4.6"
