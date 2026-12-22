@@ -1,6 +1,6 @@
 {
   "name": "react-github-buttons-hzeghari",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "React Components for dynamic buttons for github repo's star, fork etc.",
   "keywords": [
     "react",
@@ -100,6 +100,7 @@
   "resolutions": {
     "**/core-js-compat/semver": "7.8.6",
     "css-what": "8.1.0",
+    "object-assign": "https://registry.yarnpkg.com/@socketregistry/object-assign/-/object-assign-1.0.5.tgz",
     "svgo": "2.8.4"
   }
 }
